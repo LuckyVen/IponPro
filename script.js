@@ -1,6 +1,6 @@
 const denominations = [
-    { label: "₱20 Peso Bill", val: 20, id: "p20" },
     { label: "₱50 Peso Bill", val: 50, id: "p50" },
+    { label: "₱100 Peso Bill", val: 100, id: "p100" },
     { label: "₱150 Peso Bill", val: 150, id: "p150" },
     { label: "₱200 Peso Bill", val: 200, id: "p200" },
     { label: "₱500 Peso Bill", val: 500, id: "p500" },
@@ -134,3 +134,4 @@ function resetTracker() {
 // Start the app
 
 init();
+
