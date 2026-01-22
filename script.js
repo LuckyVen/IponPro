@@ -134,3 +134,4 @@ function resetTracker() {
 // Start the app
 
 init();
+
