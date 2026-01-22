@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IponPro - Ultimate Daily Saver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-piggy-bank animate-pop"></i>
+                <h2>IponPro <span class="v">v2.0</span></h2>
+            </div>
+            
+            <div class="goal-box">
+                <label><i class="fas fa-bullseye"></i> Monthly Goal</label>
+                <input type="number" id="target-input" placeholder="Set amount..." oninput="updateStats()">
+            </div>
+
+            <div class="motivation-card">
+                <i class="fas fa-quote-left"></i>
+                <p id="daily-quote">Loading motivation...</p>
+            </div>
+
+            <nav class="menu">
+                <button onclick="exportData()" class="nav-btn"><i class="fas fa-download"></i> Export Report</button>
+                <button onclick="resetTracker()" class="nav-btn reset"><i class="fas fa-trash-alt"></i> Reset All</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="stats-grid">
+                <div class="stat-card fade-in">
+                    <span class="label">Total Savings</span>
+                    <h2 id="total-money">₱0</h2>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="label">Balance to Goal</span>
+                    <h2 id="remaining-money">₱0</h2>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="label">Goal Progress</span>
+                    <div class="prog-wrapper">
+                        <div id="progress-bar" class="bar"></div>
+                    </div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </header>
+
+            <section class="milestone-section fade-in">
+                <h3><i class="fas fa-award"></i> Achievement Unlocked</h3>
+                <div class="badge-list" id="badge-list">
+                    <div class="badge locked" id="badge-1">🌱 Starter (₱1k)</div>
+                    <div class="badge locked" id="badge-2">🔥 Consistent (15 Days)</div>
+                    <div class="badge locked" id="badge-3">🏆 Champion (Goal Hit)</div>
+                </div>
+            </section>
+            <br>    
+            <div class="table-container fade-in">
+                <table id="main-table">
+                    <thead>
+                        <tr id="header-row">
+                            <th class="fixed-col">Saving Options</th>
+                            </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

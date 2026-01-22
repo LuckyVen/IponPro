@@ -1,0 +1,100 @@
+:root {
+    --primary: #2ecc71;
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --accent: #f1c40f;
+    --danger: #e74c3c;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+.app-container { display: flex; height: 100vh; overflow: hidden; }
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--dark);
+    color: white;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; color: var(--primary); }
+.logo .v { font-size: 0.7rem; background: var(--primary); color: white; padding: 2px 5px; border-radius: 3px; }
+
+.goal-box input {
+    width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: none; font-size: 1rem;
+}
+
+.motivation-card {
+    background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; border-left: 4px solid var(--accent);
+    font-size: 0.9rem;
+}
+
+/* Main Content */
+.main-content { flex: 1; padding: 30px; overflow-y: auto; width: 100%; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+
+.stat-card { background: var(--white); padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+/* Progress Bar Fix */
+.prog-wrapper { background: #eee; height: 15px; border-radius: 10px; margin: 10px 0; overflow: hidden; position: relative; }
+.bar { 
+    height: 100%; 
+    background: var(--primary); /* Siguradong may kulay ang bar */
+    width: 0%; 
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* Badges */
+.badge-list { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.badge { padding: 8px 15px; background: #ddd; border-radius: 20px; font-size: 0.8rem; font-weight: bold; color: #888; transition: 0.3s; }
+.badge.unlocked { background: var(--accent); color: var(--dark); box-shadow: 0 4px 10px rgba(241, 196, 15, 0.3); }
+
+/* Table Section */
+.table-container { 
+    background: white; border-radius: 15px; overflow-x: auto; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative;
+}
+
+table { border-collapse: collapse; width: 100%; min-width: 900px; }
+th, td { padding: 12px; border: 1px solid #f1f1f1; text-align: center; }
+
+/* Sticky Column for Mobile */
+.fixed-col { 
+    position: sticky; left: 0; 
+    background: #f9f9f9; z-index: 5; 
+    font-weight: bold; min-width: 160px; 
+    border-right: 2px solid #ddd;
+}
+
+/* Animations */
+.fade-in { animation: fadeIn 0.6s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.check-cell.active { background-color: #d4edda !important; animation: pop 0.3s ease; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .app-container { flex-direction: column; height: auto; overflow: visible; }
+    .sidebar { width: 100%; height: auto; }
+    .main-content { padding: 15px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .table-container::before { content: "Swipe right ➔"; display: block; text-align: center; font-size: 0.7rem; color: #888; padding: 5px; }
+}
+
+/* Buttons */
+.nav-btn { width: 100%; padding: 12px; border-radius: 8px; border: none; cursor: pointer; background: #3e5871; color: white; font-weight: bold; margin-bottom: 8px; }
+.nav-btn.reset { background: var(--danger); }
